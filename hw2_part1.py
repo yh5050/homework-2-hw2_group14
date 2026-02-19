@@ -2,7 +2,7 @@
 # -*- encoding: utf-8 -*-
 
 # USAGE:
-#   python lab1_part1.py music_small.db
+#   python hw2_part1.py music-small.db
 
 import sys
 import sqlite3

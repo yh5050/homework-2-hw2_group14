@@ -1,6 +1,6 @@
 # Homework 1 results
 
-Your name: Jeffrey Gordon (jg5837), Ishan Malik (2854), Yihe Huang (yh5050)
+Your name: Jeffrey Gordon (jg5837), Ishan Malik (im2854), Yihe Huang (yh5050)
 
 ## Part 1
 Paste the results of your queries for each question given in the README below:
@@ -36,15 +36,15 @@ ru
 ## Part 2
 
 - Execution time before optimization:
-Mean time: 0.035 [seconds/query]
-Best time: 0.007 [seconds/query]
+Mean time: 0.044 [seconds/query]
+Best time: 0.009 [seconds/query]
 
 - Execution time after optimization:
-Mean time: 0.031 [seconds/query]
-Best time   : 0.006 [seconds/query]
+Mean time: 0.038 [seconds/query]
+Best time   : 0.008 [seconds/query]
 
 - Briefly describe how you optimized for this query:
-We added a joint index to the `track` table for the `artist_id` and `album_id` columns. This is because the double join from `artist` -> `track` -> `album` is quite expensive. Since `track` is the table with the foreign key for both joins (i.e. `artist` and `album` are joined on their primary keys, which are already indexed), indexing both of these foreign keys helps speed up the query.
+We added two different indices to the database. The first index is on `album(id)`. We chose to add this index because we noticed that the album table does not have an explicitly specified primary key. Therefore, without an index, a full table scan will occur during the INNER JOIN operation. Alone, this index helped to improve the query time significantly. In addition, we added a joint index to the `track` table for the `artist_id` and `album_id` columns. This is because the double join from `artist` -> `track` -> `album` is quite computationally expensive. Since `track` is the table with the foreign key for both joins, indexing both of these columns helps speed up the query further.
 
 - Did you try anything other approaches?  How did they compare to your final answer?
-Yes, we tried many other approaches, including individual indices on the foreign keys in `track`, multiple (but still separate) indices on the foreign keys in `track`, and even an index on `album(album_listens)`. None of these approaches made a practical difference on the query's runtime. Theoretically, these may have made some small performance improvement, but with the small database size here, only the `track(artist_id, album_id)` index made a measurable impact on performance.
+Yes, we tried many different approaches, such as creating indices on `track(artist_id)`, `track(album_id)` and `album(id, album_listens)`. However, none of these approaches improved the performance at all. When analyzing the dataset and the query, we found that the indices might have improved performance if the database were very large. However, in our case, the dataset is too small for this approach to have a measureable impact. The database in our case can easily fit into the memory cache, so the added overhead of traversing these indices did not make any significant improvment.

@@ -46,6 +46,7 @@ with sqlite3.connect(db_file) as conn:
     print(f'Best time: {min(orig_time)/NUM_ITERATIONS:.3f} [seconds/query]')
 
     # MAKE YOUR MODIFICATIONS TO THE DATABASE HERE
+    conn.execute("CREATE INDEX idx_album_id on album(id)")
     conn.execute("CREATE INDEX idx_track_artist_id_album_id ON track(artist_id, album_id)")
 
     new_time = timeit.repeat('run_my_query(conn)', globals=globals(), number=NUM_ITERATIONS)

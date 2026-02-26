@@ -101,7 +101,7 @@ FROM   track t
        INNER JOIN artist a
                ON t.artist_id = a.id
 WHERE  a.artist_active_year_begin >= 1990
-       AND a.artist_active_year_end >= 1990
+       AND a.artist_active_year_end >= a.artist_active_year_begin
        AND a.artist_active_year_end <= 1999 
 """    
 

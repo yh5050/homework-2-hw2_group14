@@ -56,31 +56,6 @@ No optimization:
 Mean time: 0.035 [seconds/query]
 Best time: 0.007 [seconds/query]
 
-track(artist_id) only:
-Mean time: 0.035 [seconds/query]
-Best time   : 0.007 [seconds/query]
-
-track(album_id) only:
-Mean time: 0.035 [seconds/query]
-Best time   : 0.007 [seconds/query]
-
-track(artist_id), track(album_id):
-Mean time: 0.035 [seconds/query]
-Best time   : 0.007 [seconds/query]
-
 track(artist_id, album_id):
-Mean time: 0.031 [seconds/query]
-Best time   : 0.006 [seconds/query]
-
-track(album_id, artist_id):
-Mean time: 0.031 [seconds/query]
-Best time   : 0.006 [seconds/query]
-
-album(album_listens):
-Mean time: 0.035 [seconds/query]
-Best time   : 0.007 [seconds/query]
-
-track(artist_id, album_id)
-album(album_listens):
 Mean time: 0.031 [seconds/query]
 Best time   : 0.006 [seconds/query]

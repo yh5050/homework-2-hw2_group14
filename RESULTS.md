@@ -1,6 +1,6 @@
 # Homework 1 results
 
-Your name: Jeffrey Gordon (jg5837)
+Your name: Jeffrey Gordon (jg5837), Ishan Malik (2854), Yihe Huang (yh5050)
 
 ## Part 1
 Paste the results of your queries for each question given in the README below:
@@ -27,9 +27,9 @@ ru
 6. Number of tracks by artists active only in the 90s: 34
 
 7. Three artists having worked with most album producers:
-Ars Sonor
-U Can Unlearn Guitar
-Disco Missile
+('Ars Sonor',)
+('U Can Unlearn Guitar',)
+('Disco Missile',)
 
 8. Track with the largest difference between # of album listens vs. track listens: (76008, 'JessicaBD', 'Cody Goss')
 
@@ -48,14 +48,3 @@ We added a joint index to the `track` table for the `artist_id` and `album_id` c
 
 - Did you try anything other approaches?  How did they compare to your final answer?
 Yes, we tried many other approaches, including individual indices on the foreign keys in `track`, multiple (but still separate) indices on the foreign keys in `track`, and even an index on `album(album_listens)`. None of these approaches made a practical difference on the query's runtime. Theoretically, these may have made some small performance improvement, but with the small database size here, only the `track(artist_id, album_id)` index made a measurable impact on performance.
-
-
-
-
-No optimization:
-Mean time: 0.035 [seconds/query]
-Best time: 0.007 [seconds/query]
-
-track(artist_id, album_id):
-Mean time: 0.031 [seconds/query]
-Best time   : 0.006 [seconds/query]

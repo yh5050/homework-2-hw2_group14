@@ -54,7 +54,7 @@ with sqlite3.connect(db_file) as conn:
     # Question 3
     print('Question 3:')
 
-    query3 = 'SELECT  id, track_title  FROM track ORDER BY track_listens DESC LIMIT 1'
+    query3 = 'SELECT id, track_title FROM track ORDER BY track_listens DESC LIMIT 1'
 
     for row in conn.execute(query3):
         print(f'Track id and title with the most listens:', row)
@@ -128,7 +128,7 @@ LIMIT  3
     print('Three artists having worked with most album producers:')
     
     for row in conn.execute(query7):
-        print(row[0])
+        print(row)
 
     print('---')
 
